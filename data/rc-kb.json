@@ -1,0 +1,136 @@
+{
+    "products": [
+        {
+            "id": 1,
+            "name": "Traxxas Slash 4x4 VXL",
+            "category": "Short Course Truck",
+            "price": 429.99,
+            "speed": "60+ mph",
+            "terrain": "Dirt, Grass, Gravel, Jump",
+            "description": "Short-course racing at its finest. Features the Velineon 3v system and modular chassis design.",
+            "specs": {
+                "motor": "Velineon 3500 Brushless",
+                "ESC": "VXL-3s Waterproof",
+                "battery": "2S or 3S LiPo required (Traxxas iD recommended)",
+                "drive": "Shaft-Driven 4WD",
+                "length": "22.36 inches (568mm)"
+            },
+            "tags": [
+                "off-road",
+                "brushless",
+                "basher",
+                "waterproof"
+            ]
+        },
+        {
+            "id": 2,
+            "name": "Arrma Vendetta 3S BLX",
+            "category": "On-Road Speed",
+            "price": 369.99,
+            "speed": "70+ mph",
+            "terrain": "Street, Asphalt, Paved",
+            "description": "Incredible speed and handling on paved surfaces. Aerodynamic body for high-speed runs and stability.",
+            "specs": {
+                "motor": "Spektrum Firma 3660 3900Kv",
+                "ESC": "Spektrum Firma 100A Smart",
+                "battery": "2S or 3S LiPo (EC5 or IC5)",
+                "drive": "4WD",
+                "tires": "dHHoons All-Road"
+            },
+            "tags": [
+                "street",
+                "speed",
+                "brushless",
+                "on-road"
+            ]
+        },
+        {
+            "id": 3,
+            "name": "Axial SCX10 III Early Ford Bronco",
+            "category": "Crawl & Trail",
+            "price": 579.99,
+            "speed": "Scale Trail Speed",
+            "terrain": "Rocks, Mud, Mountains, Deep Woods",
+            "description": "The ultimate scale adventure crawler. Highly realistic body with detailed interior and licensed parts.",
+            "specs": {
+                "motor": "Dynamite 35T Brushed",
+                "ESC": "Spektrum Firma 40A Brushed",
+                "battery": "2S or 3S LiPo",
+                "drive": "4WD Single Speed (2-speed capable)",
+                "axles": "AR45 Portal Axles"
+            },
+            "tags": [
+                "crawler",
+                "scale",
+                "off-road",
+                "bronco"
+            ]
+        },
+        {
+            "id": 4,
+            "name": "Losi Mini-B 2.0",
+            "category": "Mini Buggy",
+            "price": 159.99,
+            "speed": "20 mph",
+            "terrain": "Indoor, Packed Dirt, Carpet",
+            "description": "The legendary Losi Mini-B is back! Professional grade mini-buggy with mid-motor configuration.",
+            "specs": {
+                "motor": "280 Brushed",
+                "battery": "2S 650mAh LiPo (Included)",
+                "drive": "2WD",
+                "shocks": "Aluminum Oil-Filled",
+                "scale": "1/16"
+            },
+            "tags": [
+                "mini",
+                "buggy",
+                "indoor",
+                "racing"
+            ]
+        },
+        {
+            "id": 5,
+            "name": "Traxxas X-Maxx 8S",
+            "category": "Monster Truck",
+            "price": 999.99,
+            "speed": "50+ mph",
+            "terrain": "Everything, Extreme Off-road",
+            "description": "Defiant size, mammoth strength. The king of monster trucks with massive 8S power.",
+            "specs": {
+                "motor": "Velineon 1200XL Brushless",
+                "ESC": "VXL-8s Waterproof",
+                "battery": "Dual 4S LiPo required",
+                "drive": "4WD",
+                "weight": "19.1 lbs"
+            },
+            "tags": [
+                "monster-truck",
+                "massive",
+                "basher",
+                "8s"
+            ]
+        }
+    ],
+    "faq": [
+        {
+            "question": "What is the difference between brushed and brushless motors?",
+            "answer": "Brushless motors are more efficient, produce more power, and last longer as they have no physical brushes to wear out. Brushed motors are more affordable and better for controlled crawling or entry-level scale models."
+        },
+        {
+            "question": "What battery do I need for maximum speed?",
+            "answer": "For maximum speed, use a LiPo battery with the highest 'S' (cell) count your ESC supports. For example, a 3S LiPo in an Arrma Vendetta will hit 70mph, while a 2S will be slower but run longer."
+        },
+        {
+            "question": "Are these cars waterproof or just water-resistant?",
+            "answer": "Most Traxxas and Arrma models are 'Waterproof', meaning they can handle splashes and wet runs. However, 'Waterproof' does not mean 'Submersible'. You should always dry and lube bearings after wet use."
+        },
+        {
+            "question": "Which car is best for beginners?",
+            "answer": "The Traxxas Slash 4x4 is frequently recommended for beginners due to its extreme durability, available parts, and 'Training Mode' which cuts power by 50% while learning."
+        },
+        {
+            "question": "What tools do I need to maintain my RC car?",
+            "answer": "At minimum, you'll need a set of Hex drivers (1.5mm, 2.0mm, 2.5mm), a 7mm nut driver for wheels, and some precision grease or bearing oil."
+        }
+    ]
+}

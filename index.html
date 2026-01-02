@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NitroRC | Premium RC Cars & Parts</title>
+    <meta name="description" content="Shop the best RC cars, trucks, and crawlers. Expert advice powered by AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --secondary: #ef4444;
+            --bg-dark: #0f172a;
+            --bg-dark-light: #1e293b;
+            --text-light: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(90deg, #2563eb, #ef4444);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hero {
+            height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.7)), url('https://images.unsplash.com/photo-1594736797933-d0501ba2fe65?q=80&w=2000&auto=format&fit=crop') center/cover;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: var(--bg-dark-light);
+            border-radius: 20px;
+            padding: 1.5rem;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 200px;
+            background: #334155;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--text-muted);
+        }
+
+        .product-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.4rem;
+        }
+
+        .product-info .price {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .product-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 350px;
+            height: 500px;
+            background: var(--bg-dark-light);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+            z-index: 2000;
+            overflow: hidden;
+            transform: translateY(calc(100% + 100px));
+            transition: var(--transition);
+        }
+
+        .chat-widget.active {
+            transform: translateY(0);
+        }
+
+        .chat-header {
+            padding: 1.2rem;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-body {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chat-input-area {
+            padding: 1rem;
+            background: var(--glass);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chat-input-area input {
+            flex: 1;
+            background: var(--bg-dark);
+            border: 1px solid var(--glass-border);
+            padding: 0.8rem;
+            border-radius: 10px;
+            color: white;
+            outline: none;
+        }
+
+        .message {
+            padding: 0.8rem;
+            border-radius: 12px;
+            max-width: 85%;
+            font-size: 0.9rem;
+            white-space: pre-line;
+        }
+
+        .message.user {
+            align-self: flex-end;
+            background: var(--primary);
+        }
+
+        .message.bot {
+            align-self: flex-start;
+            background: var(--glass);
+        }
+
+        .chat-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(37, 99, 235, 0.4);
+            z-index: 2001;
+            border: none;
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .glass {
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Cart Drawer */
+        .cart-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 100%;
+            background: var(--bg-dark-light);
+            z-index: 3000;
+            transform: translateX(100%);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            border-left: 1px solid var(--glass-border);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .cart-drawer.active {
+            transform: translateX(0);
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            background: var(--glass);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-info h4 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-item-info .price {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .remove-item {
+            cursor: pointer;
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .remove-item:hover {
+            color: var(--secondary);
+        }
+
+        .cart-footer {
+            padding: 2rem;
+            border-top: 1px solid var(--glass-border);
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 2999;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            backdrop-filter: blur(4px);
+        }
+
+        .cart-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        @media (max-width: 500px) {
+            .cart-drawer {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="logo">NitroRC</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#">Home</a></li>
+                <li><a href="#products">Machines</a></li>
+                <li><a href="#">Upgrades</a></li>
+                <li><a href="#">Support</a></li>
+            </ul>
+        </nav>
+        <div class="cart-icon" id="cart-btn" style="cursor: pointer; position: relative;">
+            🛒 <span id="cart-count"
+                style="position: absolute; top: -10px; right: -10px; background: var(--secondary); color: white; border-radius: 50%; padding: 2px 6px; font-size: 0.7rem; font-weight: bold;">0</span>
+        </div>
+    </header>
+
+    <div class="cart-overlay" id="cart-overlay"></div>
+    <div class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Fleet</h3>
+            <button id="close-cart"
+                style="background:none; border:none; color:white; cursor:pointer; font-size: 1.5rem;">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items injected by JS -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total</span>
+                <span id="cart-total-value">$0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%;"
+                onclick="alert('Proceeding to simulated checkout...')">Checkout</button>
+        </div>
+    </div>
+
+    <section class="hero">
+        <h1>Unleash the Speed</h1>
+        <p>Premium radio-controlled machines engineered for performance. From street speedsters to mountain crawlers.
+        </p>
+        <a href="#products" class="btn btn-primary">Browse Machine Shop</a>
+    </section>
+
+    <main class="container" id="products">
+        <h2 class="section-title">Latest Arrivals</h2>
+        <div class="products-grid" id="product-container">
+            <!-- Products will be injected by JS -->
+        </div>
+    </main>
+
+    <div class="chat-toggle" id="chat-toggle">💬</div>
+    <div class="chat-widget" id="chat-widget">
+        <div class="chat-header">
+            <span>RC Expert AI</span>
+            <button id="close-chat" style="background:none; border:none; color:white; cursor:pointer;">✕</button>
+        </div>
+        <div class="chat-body" id="chat-messages">
+            <div class="message bot">Hello! I'm your RC Expert. Ask me anything about our cars, batteries, or terrain
+                recommendations!</div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Ask about speed, terrain..." autocomplete="off">
+            <button class="btn btn-primary" id="send-btn" style="padding: 0.5rem 1rem;">Send</button>
+        </div>
+    </div>
+
+    <script id="kb-data" type="application/json">
+    {
+        "products": [
+            {
+                "id": 1,
+                "name": "Traxxas Slash 4x4 VXL",
+                "category": "Short Course Truck",
+                "price": 429.99,
+                "speed": "60+ mph",
+                "terrain": "Dirt, Grass, Gravel, Jump",
+                "description": "Short-course racing at its finest. Features the Velineon 3v system and modular chassis design.",
+                "specs": {
+                    "motor": "Velineon 3500 Brushless",
+                    "ESC": "VXL-3s Waterproof",
+                    "battery": "2S or 3S LiPo required",
+                    "drive": "Shaft-Driven 4WD"
+                },
+                "tags": ["off-road", "brushless", "basher", "waterproof"]
+            },
+            {
+                "id": 2,
+                "name": "Arrma Vendetta 3S BLX",
+                "category": "On-Road Speed",
+                "price": 369.99,
+                "speed": "70+ mph",
+                "terrain": "Street, Asphalt, Paved",
+                "description": "Incredible speed and handling on paved surfaces. Aerodynamic body for high-speed runs.",
+                "specs": {
+                    "motor": "Spektrum Firma 3660 3900Kv",
+                    "ESC": "Spektrum Firma 100A Smart",
+                    "battery": "2S or 3S LiPo",
+                    "drive": "4WD"
+                },
+                "tags": ["street", "speed", "brushless", "on-road"]
+            },
+            {
+                "id": 3,
+                "name": "Axial SCX10 III Bronco",
+                "category": "Crawl & Trail",
+                "price": 579.99,
+                "speed": "Scale Speed",
+                "terrain": "Rocks, Mud, Mountains",
+                "description": "The ultimate scale adventure crawler. Highly realistic body with detailed interior.",
+                "specs": {
+                    "motor": "Dynamite 35T Brushed",
+                    "ESC": "Spektrum Firma 40A",
+                    "battery": "2S or 3S LiPo",
+                    "drive": "4WD with Portal Axles"
+                },
+                "tags": ["crawler", "scale", "off-road", "bronco"]
+            },
+            {
+                "id": 4,
+                "name": "Losi Mini-B 2.0",
+                "category": "Mini Buggy",
+                "price": 159.99,
+                "speed": "20 mph",
+                "terrain": "Indoor, Packed Dirt",
+                "description": "The legendary Losi Mini-B is back! Professional grade mini-buggy in a 1/16 scale.",
+                "specs": {
+                    "motor": "280 Brushed",
+                    "battery": "2S 650mAh LiPo",
+                    "drive": "2WD",
+                    "scale": "1/16"
+                },
+                "tags": ["mini", "buggy", "indoor", "racing"]
+            },
+            {
+                "id": 5,
+                "name": "Traxxas X-Maxx 8S",
+                "category": "Monster Truck",
+                "price": 999.99,
+                "speed": "50+ mph",
+                "terrain": "Extreme Off-road",
+                "description": "Defiant size, mammoth strength. The king of monster trucks with massive 8S power.",
+                "specs": {
+                    "motor": "Velineon 1200XL",
+                    "ESC": "VXL-8s Waterproof",
+                    "battery": "Dual 4S LiPo",
+                    "drive": "4WD"
+                },
+                "tags": ["monster-truck", "massive", "basher", "8s"]
+            },
+            {
+                "id": 6,
+                "name": "Team Associated DR10",
+                "category": "Drag Racer",
+                "price": 329.99,
+                "speed": "65+ mph",
+                "terrain": "Prepared Drag Strip, Asphalt",
+                "description": "Purpose-built for No-Prep drag racing. Features a water-resistant Reedy power system.",
+                "specs": {
+                    "motor": "Reedy 3300kV Brushless",
+                    "ESC": "SC600-BL",
+                    "battery": "2S LiPo",
+                    "drive": "RWD with Wheelie Bar"
+                },
+                "tags": ["drag", "racing", "speed", "rwd"]
+            },
+            {
+                "id": 7,
+                "name": "Tamiya TT-02 Drift Spec",
+                "category": "Drifting",
+                "price": 189.99,
+                "speed": "25 mph",
+                "terrain": "Smooth Concrete, Tile",
+                "description": "The perfect entry point into the world of RC drifting. Highly customizable and durable.",
+                "specs": {
+                    "motor": "540 Brushed Sport-Tuned",
+                    "ESC": "TBLE-02S",
+                    "battery": "7.2V NiMH or 2S LiPo",
+                    "drive": "4WD Shaft Driven",
+                    "tires": "Super Drift Resin"
+                },
+                "tags": ["drift", "jdm", "custom", "beginner"]
+            },
+            {
+                "id": 8,
+                "name": "Redcat Gen8 V2",
+                "category": "Crawl & Trail",
+                "price": 299.99,
+                "speed": "10 mph",
+                "terrain": "Rocky Trails, Forest",
+                "description": "High-performance scout crawler with portal axles and a high-clearance chassis.",
+                "specs": {
+                    "motor": "17T Brushed 550",
+                    "ESC": "40A Waterproof",
+                    "battery": "2S LiPo",
+                    "axles": "Portal Axles"
+                },
+                "tags": ["crawler", "affordable", "off-road"]
+            },
+            {
+                "id": 9,
+                "name": "Kyosho Mini-Z AWD",
+                "category": "Micro Drift",
+                "price": 199.99,
+                "speed": "15 mph",
+                "terrain": "Indoor Floor, Desk",
+                "description": "Precision micro-scale drifting. Fits in the palm of your hand with incredible detail.",
+                "specs": {
+                    "motor": "130 Size",
+                    "battery": "4x AAA Alkaline/NiMH",
+                    "scale": "1/28",
+                    "drive": "AWD"
+                },
+                "tags": ["micro", "drift", "indoor", "scale"]
+            },
+            {
+                "id": 10,
+                "name": "Arrma Felony 6S BLX",
+                "category": "Street Muscle",
+                "price": 649.99,
+                "speed": "80+ mph",
+                "terrain": "Asphalt, Speed Runs",
+                "description": "The ultimate street basher. Restomod muscle car styling with brutal 6S brushless power.",
+                "specs": {
+                    "motor": "Spektrum Firma 2050kV",
+                    "ESC": "Spektrum Firma 150A Smart",
+                    "battery": "Dual 3S LiPo",
+                    "drive": "4WD with Handbrake"
+                },
+                "tags": ["muscle", "speed", "street", "basher"]
+            }
+        ],
+        "faq": [
+            {
+                "question": "What is the difference between brushed and brushless motors?",
+                "answer": "Brushless motors are more efficient, produce more power, and last longer as they have no physical brushes to wear out. Brushed motors are more affordable and better for controlled crawling or entry-level scale models."
+            },
+            {
+                "question": "What battery do I need for maximum speed?",
+                "answer": "For maximum speed, use a LiPo battery with the highest 'S' (cell) count your ESC supports. For example, a 3S LiPo in an Arrma Vendetta will hit 70mph, while a 2S will be slower but run longer."
+            },
+            {
+                "question": "Are these cars waterproof or just water-resistant?",
+                "answer": "Most Traxxas and Arrma models are 'Waterproof', meaning they can handle splashes and wet runs. However, 'Waterproof' does not mean 'Submersible'. You should always dry and lube bearings after wet use."
+            },
+            {
+                "question": "Which car is best for beginners?",
+                "answer": "The Traxxas Slash 4x4 is frequently recommended for beginners due to its extreme durability, available parts, and 'Training Mode' which cuts power by 50% while learning."
+            },
+            {
+                "question": "What tools do I need to maintain my RC car?",
+                "answer": "At minimum, you'll need a set of Hex drivers (1.5mm, 2.0mm, 2.5mm), a 7mm nut driver for wheels, and some precision grease or bearing oil."
+            }
+        ]
+    }
+    </script>
+
+    <script>
+        const state = {
+            products: [],
+            kb: null,
+            cart: [],
+            lastProduct: null,
+            history: []
+        };
+
+        const productContainer = document.getElementById('product-container');
+        const chatToggle = document.getElementById('chat-toggle');
+        const chatWidget = document.getElementById('chat-widget');
+        const closeChat = document.getElementById('close-chat');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const cartCount = document.getElementById('cart-count');
+        const cartBtn = document.getElementById('cart-btn');
+        const cartDrawer = document.getElementById('cart-drawer');
+        const closeCartBtn = document.getElementById('close-cart');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotalValue = document.getElementById('cart-total-value');
+
+        function init() {
+            const data = JSON.parse(document.getElementById('kb-data').textContent);
+            state.products = data.products;
+            state.kb = data;
+            renderProducts();
+        }
+
+        function renderProducts() {
+            productContainer.innerHTML = state.products.map(product => `
+                <div class="product-card">
+                    <div class="product-image">${product.category}</div>
+                    <div class="product-info">
+                        <h3>${product.name}</h3>
+                        <span class="price">$${product.price}</span>
+                        <p>${product.description}</p>
+                        <button class="btn btn-primary" onclick="addToCart(${product.id})" style="width: 100%;">Add to Fleet</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.addToCart = (id) => {
+            const product = state.products.find(p => p.id === id);
+            state.cart.push({ ...product, cartId: Date.now() });
+            updateCartUI();
+
+            // Open cart automatically on add
+            toggleCart(true);
+        };
+
+        function removeFromCart(cartId) {
+            state.cart = state.cart.filter(item => item.cartId !== cartId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            cartCount.textContent = state.cart.length;
+            cartCount.style.transform = 'scale(1.5)';
+            setTimeout(() => cartCount.style.transform = 'scale(1)', 200);
+
+            // Render Cart Items
+            cartItemsContainer.innerHTML = state.cart.map(item => `
+                <div class="cart-item">
+                    <div class="cart-item-info">
+                        <h4>${item.name}</h4>
+                        <span class="price">$${item.price}</span>
+                    </div>
+                    <span class="remove-item" onclick="removeFromCart(${item.cartId})">✕</span>
+                </div>
+            `).join('') || '<p style="text-align:center; color:var(--text-muted);">Your fleet is empty.</p>';
+
+            // Calculate Total
+            const total = state.cart.reduce((sum, item) => sum + item.price, 0);
+            cartTotalValue.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function toggleCart(isOpen) {
+            if (isOpen) {
+                cartDrawer.classList.add('active');
+                cartOverlay.classList.add('active');
+            } else {
+                cartDrawer.classList.remove('active');
+                cartOverlay.classList.remove('active');
+            }
+        }
+
+        cartBtn.onclick = () => toggleCart(true);
+        closeCartBtn.onclick = () => toggleCart(false);
+        cartOverlay.onclick = () => toggleCart(false);
+
+        chatToggle.onclick = () => chatWidget.classList.add('active');
+        closeChat.onclick = () => chatWidget.classList.remove('active');
+
+        function getResponse(query) {
+            query = query.toLowerCase();
+            state.history.push(query);
+
+            // 1. Budget Intelligence System
+            const budgetMatch = query.match(/under \$?(\d+)|budget of \$?(\d+)/);
+            if (budgetMatch) {
+                const limit = parseInt(budgetMatch[1] || budgetMatch[2]);
+                const affordable = state.products.filter(p => p.price <= limit).sort((a, b) => b.price - a.price);
+
+                if (affordable.length > 0) {
+                    let resp = `I found **${affordable.length}** machines within your $${limit} budget:\n\n`;
+                    affordable.forEach(p => {
+                        resp += `• **${p.name}** ($${p.price}) - ${p.category}\n`;
+                    });
+                    resp += `\nWhich one would you like more details on?`;
+                    return resp;
+                } else {
+                    const cheapest = [...state.products].sort((a, b) => a.price - b.price)[0];
+                    return `I don't have any machines under $${limit}. Our most affordable entry is the **${cheapest.name}** at $${cheapest.price}. Would you like to see its specs?`;
+                }
+            }
+
+            // 2. Comparison Engine (Model vs Model)
+            const comparisonMatch = state.products.filter(p => query.includes(p.name.toLowerCase().split(' ')[0]));
+            if (comparisonMatch.length >= 2 && (query.includes('compare') || query.includes('difference') || query.includes('versus') || query.includes(' vs '))) {
+                const [p1, p2] = comparisonMatch;
+                return `**Comparison: ${p1.name} vs ${p2.name}**\n\n` +
+                    `• **Price:** $${p1.price} vs $${p2.price}\n` +
+                    `• **Speed:** ${p1.speed} vs ${p2.speed}\n` +
+                    `• **Terrain:** ${p1.terrain} vs ${p2.terrain}\n` +
+                    `• **Motor:** ${p1.specs.motor} vs ${p2.specs.motor}\n\n` +
+                    `The ${p1.price < p2.price ? p1.name : p2.name} is the more budget-friendly option, while the ${parseInt(p1.speed) > parseInt(p2.speed) ? p1.name : p2.name} offers higher top speeds.`;
+            }
+
+            // 3. Contextual Follow-up (Conversation Memory)
+            if (state.lastProduct && (query.includes('fast') || query.includes('speed') || query.includes('motor') || query.includes('battery') || query.includes('specs') || query.includes('cost') || query.includes('price'))) {
+                const p = state.lastProduct;
+                const specs = Object.entries(p.specs).map(([key, val]) => `• ${key}: ${val}`).join('\n');
+                return `**Details for ${p.name}:**\n\n• **Price:** $${p.price}\n• **Top Speed:** ${p.speed}\n${specs}`;
+            }
+
+            // 4. Check FAQ for direct matches
+            const faqMatch = state.kb.faq.find(f => {
+                const q = f.question.toLowerCase();
+                return query.includes(q.split(' ').slice(0, 4).join(' ')) ||
+                    (query.includes('motor') && q.includes('motor')) ||
+                    (query.includes('battery') && q.includes('battery')) ||
+                    (query.includes('waterproof') && q.includes('waterproof')) ||
+                    (query.includes('tool') && q.includes('tool')) ||
+                    (query.includes('beginner') && q.includes('beginner'));
+            });
+            if (faqMatch) return faqMatch.answer;
+
+            // 5. Advanced Retrieval (Scoring Engine)
+            let bestMatch = null;
+            let maxScore = 0;
+            state.products.forEach(p => {
+                let score = 0;
+                const pName = p.name.toLowerCase();
+                const pCat = p.category.toLowerCase();
+                const pDesc = p.description.toLowerCase();
+
+                if (query.includes(pName.split(' ')[0])) score += 15;
+                if (query.includes(pCat.split(' ')[0])) score += 7;
+                p.tags.forEach(tag => { if (query.includes(tag.toLowerCase())) score += 5; });
+
+                const queryWords = query.split(' ');
+                queryWords.forEach(word => { if (word.length > 3 && pDesc.includes(word)) score += 2; });
+                if (p.terrain.toLowerCase().split(', ').some(t => query.includes(t))) score += 6;
+
+                if (score > maxScore) {
+                    maxScore = score;
+                    bestMatch = p;
+                }
+            });
+
+            if (bestMatch && maxScore > 5) {
+                state.lastProduct = bestMatch;
+                const specs = Object.entries(bestMatch.specs).map(([key, val]) => `• ${key}: ${val}`).join('\n');
+                return `**Retrieved from Knowledge Base:**\n\nI found a great match: **${bestMatch.name}** (${bestMatch.category}).\n\n${bestMatch.description}\n\n**Cost:** $${bestMatch.price}\n\n**Technical Specs:**\n${specs}\n\n**Speed:** ${bestMatch.speed}`;
+            }
+
+            return "I couldn't find a direct match. Try asking about:\n• **Budget:** \"Cars under $500\"\n• **Comparisons:** \"Slash vs X-Maxx\"\n• **Features:** \"Best for off-road speed\"";
+        }
+
+        function addMessage(text, sender) {
+            const div = document.createElement('div');
+            div.className = `message ${sender}`;
+            div.textContent = text;
+            chatMessages.appendChild(div);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function handleSendMessage() {
+            const text = chatInput.value.trim();
+            if (!text) return;
+            addMessage(text, 'user');
+            chatInput.value = '';
+
+            // 1. Show "Retrieval" status
+            const statusDiv = document.createElement('div');
+            statusDiv.className = 'message bot';
+            statusDiv.style.fontStyle = 'italic';
+            statusDiv.style.opacity = '0.7';
+            statusDiv.textContent = '🔍 Scanning RC knowledge base...';
+            chatMessages.appendChild(statusDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            setTimeout(() => {
+                // Remove status and show real response
+                statusDiv.remove();
+                const response = getResponse(text);
+                addMessage(response, 'bot');
+            }, 1000);
+        }
+
+        sendBtn.onclick = handleSendMessage;
+        chatInput.onkeypress = (e) => { if (e.key === 'Enter') handleSendMessage(); };
+
+        init();
+    </script>
+</body>
+
+</html>
